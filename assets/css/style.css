@@ -99,6 +99,23 @@ h1, h2, h3, p { margin: 0; }
 .nav-links a[aria-current="page"] { background: #f2f2f2; }
 .nav.is-compact.is-open .nav-toggle i { opacity: 1; }
 
+/* Sprachumschalter: oben rechts (scrollt mit) und im Footer */
+.lang-switch {
+  position: absolute; top: 26px; right: max(16px, calc((100vw - var(--frame)) / 2 + 16px)); z-index: 40;
+  display: flex; gap: 2px; padding: 4px;
+  background: rgba(255,255,255,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius: 999px; box-shadow: var(--shadow);
+  font-size: 12px; font-weight: 600; letter-spacing: .02em;
+}
+.lang-switch a { padding: 6px 9px; border-radius: 999px; color: var(--ink-2); transition: background .2s, color .2s; }
+.lang-switch a:hover { background: #f2f2f2; color: var(--ink); }
+.lang-switch a[aria-current="true"] { background: var(--ink); color: #fff; }
+.lang-switch-footer { position: static; background: #1c1c1c; box-shadow: none; backdrop-filter: none; width: max-content; }
+.lang-switch-footer a { color: #aaa; }
+.lang-switch-footer a:hover { background: #2a2a2a; color: #fff; }
+.lang-switch-footer a[aria-current="true"] { background: #fff; color: #000; }
+.footer-end { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; gap: 16px; }
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
@@ -275,6 +292,8 @@ h1, h2, h3, p { margin: 0; }
 .notfound .small-label { margin-bottom: 16px; }
 .notfound-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 8px; }
 .notfound-links .btn { padding: 12px 20px; }
+.notfound-alt { margin-top: 10px; font-size: 14px; color: var(--ink-2); }
+.notfound-alt a { text-decoration: underline; }
 
 /* ---------- Footer ---------- */
 .footer { background: #0a0a0a; color: #fff; overflow: hidden; }
@@ -348,5 +367,7 @@ h1, h2, h3, p { margin: 0; }
   .posts-grid.cols-3, .posts-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .page-head, .project-head { padding-top: 120px; padding-bottom: 64px; }
   .footer-contact, .footer-meta { grid-template-columns: 1fr; gap: 28px; }
+  .footer-end { align-items: flex-start; }
+  .lang-switch:not(.lang-switch-footer) { top: 66px; right: 16px; }
   .footer-giant { margin-top: 40px; }
 }

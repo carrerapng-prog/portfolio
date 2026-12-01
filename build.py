@@ -1,14 +1,87 @@
 #!/usr/bin/env python3
-"""Erzeugt alle HTML-Seiten aus content.py.  Ausführen: python3 build.py"""
+"""Erzeugt alle HTML-Seiten aus content.py (Deutsch) und translations.py (Englisch, Spanisch).
+Ausführen: python3 build.py"""
+import copy
 from pathlib import Path
 from html import escape
 
 from content import (SITE, HERO, TOOLS, SERVICES, ABOUT, FOOTER_WORDS,
                      PROJECTS, GROUPS, HERO_STACK, ALL_PROJECTS)
+from translations import LANGS, PREFIX, LOCALE, LANG_NAME, UI, TR
 
 ROOT = Path(__file__).parent
-BY_SLUG = {p["slug"]: p for p in PROJECTS}
 _SIZES = {}
+
+# ---------- Sprachen ----------
+# Aktueller Zustand beim Erzeugen einer Seite: Sprache, Seitenpfad (ohne Sprachpräfix) und Weg zur Wurzel.
+CUR = {"lang": "de", "path": "", "base": ""}
+DE_FOOTER = {"before": "Lass uns", "words": FOOTER_WORDS, "after": "gemeinsam großartige Arbeit."}
+
+
+def t(key):
+    """Kurzen Oberflächentext in der aktuellen Sprache holen."""
+    return UI[key][CUR["lang"]]
+
+
+def L(path=""):
+    """Link auf eine Seite in der aktuellen Sprache (relativ zur aktuellen Seite)."""
+    return (CUR["base"] + PREFIX[CUR["lang"]] + path) or "./"
+
+
+def DE(path=""):
+    """Link auf eine Seite, die es nur auf Deutsch gibt (Impressum, Datenschutz)."""
+    return (CUR["base"] + path) or "./"
+
+
+def set_page(lang, path):
+    CUR["lang"], CUR["path"] = lang, path
+    depth = (PREFIX[lang] + path).count("/")
+    CUR["base"] = "../" * depth
+
+
+def tr(lang, *keys):
+    node = TR[lang]
+    for k in keys:
+        node = node[k]
+    return node
+
+
+def site(key):
+    return SITE[key] if CUR["lang"] == "de" else tr(CUR["lang"], "site", key)
+
+
+def hero(key):
+    return HERO[key] if CUR["lang"] == "de" else tr(CUR["lang"], "hero", key)
+
+
+def group_heading(g):
+    return g["heading"] if CUR["lang"] == "de" else tr(CUR["lang"], "groups", g["id"])
+
+
+def localize(p, lang):
+    """Projekt in der gewünschten Sprache zurückgeben (Deutsch = Original)."""
+    if lang == "de":
+        return p
+    o = tr(lang, "projects", p["slug"])
+    q = copy.deepcopy(p)
+    for k in ("name", "category", "title", "heading", "client", "text", "services"):
+        if k in o:
+            q[k] = o[k]
+    if p.get("link"):
+        q["link"] = (o["link"], p["link"][1])
+    caps = o["captions"]
+    if len(caps) != len(p["media"]):
+        raise SystemExit(f"Übersetzung {lang}/{p['slug']}: {len(caps)} Bildunterschriften, erwartet {len(p['media'])}")
+    q["media"] = [tuple(m[:2]) + (c,) + tuple(m[3:]) for m, c in zip(p["media"], caps)]
+    return q
+
+
+def P(slug):
+    """Projekt in der aktuellen Sprache."""
+    return LOC[CUR["lang"]][slug]
+
+
+LOC = {}
 
 
 def img_size(name):
@@ -86,10 +159,15 @@ def social_links(cls="social"):
         for k, (icon, label) in SOCIAL.items()) + "</div>"
 
 
-def head(title, description, base, path="", image="ritter-cover.jpg"):
-    url = SITE["url"] + path
+def head(title, description, base, path=None, image="ritter-cover.jpg", langs=LANGS):
+    path = CUR["path"] if path is None else path
+    lang = CUR["lang"]
+    url = SITE["url"] + PREFIX[lang] + path
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE["url"]}{PREFIX[l]}{path}">\n' for l in langs)
+    if len(langs) > 1:
+        alts += f'<link rel="alternate" hreflang="x-default" href="{SITE["url"]}{path}">\n'
     return f"""<!doctype html>
-<html lang="de">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
@@ -101,53 +179,67 @@ def head(title, description, base, path="", image="ritter-cover.jpg"):
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:image" content="{SITE['url']}assets/img/{image}">
 <meta property="og:url" content="{url}">
-<meta property="og:locale" content="de_DE">
+<meta property="og:locale" content="{LOCALE[lang]}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fafafa">
 <link rel="canonical" href="{url}">
-<link rel="icon" type="image/png" href="{base}assets/img/avatar-64.png">
+{alts}<link rel="icon" type="image/png" href="{base}assets/img/avatar-64.png">
 <link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
 <link rel="preload" href="{base}assets/fonts/switzer-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{base}assets/css/style.css">
 <script defer src="{base}assets/js/main.js"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Zum Inhalt springen</a>
+<a class="skip-link" href="#main">{t("skip")}</a>
 <div class="frame">"""
 
 
-def nav(base, current=""):
+def lang_switch(cls="lang-switch", langs=LANGS):
+    """Links auf dieselbe Seite in den anderen Sprachen."""
+    links = []
+    for l in LANGS:
+        target = CUR["base"] + PREFIX[l] + (CUR["path"] if l in langs else "")
+        cur = ' aria-current="true"' if l == CUR["lang"] else ""
+        links.append(f'<a href="{target or "./"}" hreflang="{l}" lang="{l}" title="{LANG_NAME[l]}"{cur}>{l.upper()}</a>')
+    return f'<nav class="{cls}" aria-label="{t("language")}">{"".join(links)}</nav>'
+
+
+def nav(base=None, current="", langs=LANGS):
+    base = CUR["base"] if base is None else base
     cur = ' aria-current="page"' if current == "projects" else ""
     return f"""
 <header class="nav" data-nav>
-  <a class="nav-brand" href="{base if base else './'}" aria-label="Startseite"><img src="{base}assets/img/avatar-64.png" alt="" width="32" height="32"><span translate="no">{SITE['name']}</span></a>
-  <nav class="nav-links" id="nav-links" aria-label="Hauptmenü">
-    <a href="{base}projects/"{cur}>Arbeiten</a>
-    <a href="{base}#branding">Branding</a>
-    <a href="{base}#about">Über mich</a>
-    <a class="nav-cta" href="mailto:{SITE['email']}">Kontakt</a>
+  <a class="nav-brand" href="{L()}" aria-label="{t("home")}"><img src="{base}assets/img/avatar-64.png" alt="" width="32" height="32"><span translate="no">{SITE['name']}</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="{t("main_menu")}">
+    <a href="{L("projects/")}"{cur}>{t("work")}</a>
+    <a href="{L()}#branding">{t("branding")}</a>
+    <a href="{L()}#about">{t("about")}</a>
+    <a class="nav-cta" href="mailto:{SITE['email']}">{t("contact")}</a>
   </nav>
-  <button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
-</header>"""
+  <button class="nav-toggle" type="button" aria-label="{t("menu_open")}" data-label-open="{t("menu_open")}" data-label-close="{t("menu_close")}" aria-expanded="false" aria-controls="nav-links"><i></i><i></i><i></i></button>
+</header>
+{lang_switch(langs=langs)}"""
 
 
-def footer(base):
+def footer(base=None, langs=LANGS):
+    f = DE_FOOTER if CUR["lang"] == "de" else tr(CUR["lang"], "footer")
+    words = f["words"]
     return f"""
 </div>
 <footer class="footer">
   <div class="footer-inner">
     <h2 class="footer-title">
-      <span class="ft-line">Lass uns <span class="words" data-words="{",".join(FOOTER_WORDS)}"><span class="word is-active">{FOOTER_WORDS[0]}</span></span> </span>
-      <span class="ft-muted">gemeinsam großartige Arbeit.</span>
+      <span class="ft-line">{f["before"]} <span class="words" data-words="{",".join(words)}"><span class="word is-active">{words[0]}</span></span> </span>
+      <span class="ft-muted">{f["after"]}</span>
     </h2>
     <div class="footer-contact">
-      <div><p class="label">E-Mail</p><a class="footer-mail" href="mailto:{SITE['email']}">{SITE['email']}</a></div>
-      <div><p class="label">Social Media</p>{social_links("social social-dark")}</div>
+      <div><p class="label">{t("email")}</p><a class="footer-mail" href="mailto:{SITE['email']}">{SITE['email']}</a></div>
+      <div><p class="label">{t("social_label")}</p>{social_links("social social-dark")}</div>
     </div>
     <div class="footer-meta">
-      <div><p class="label">Menü</p><a href="{base}projects/">Arbeiten</a><a href="{base}#branding">Branding</a><a href="{base}#social-media">Social Media</a><a href="{base}#services">Kompetenzen</a></div>
-      <div><p class="label">Rechtliches</p><a href="{base}impressum/">Impressum</a><a href="{base}datenschutz/">Datenschutz</a></div>
-      <p class="copy">© {SITE['year']} {SITE['name']}</p>
+      <div><p class="label">{t("menu")}</p><a href="{L("projects/")}">{t("work")}</a><a href="{L()}#branding">{t("branding")}</a><a href="{L()}#social-media">{t("social")}</a><a href="{L()}#services">{t("skills")}</a></div>
+      <div><p class="label">{t("legal")}</p><a href="{DE("impressum/")}" hreflang="de">{t("impressum")}</a><a href="{DE("datenschutz/")}" hreflang="de">{t("privacy")}</a></div>
+      <div class="footer-end">{lang_switch("lang-switch lang-switch-footer", langs=langs)}<p class="copy">© {SITE['year']} {SITE['name']}</p></div>
     </div>
   </div>
   <div class="footer-giant" aria-hidden="true" translate="no">ERNESTO</div>
@@ -157,27 +249,29 @@ def footer(base):
 """
 
 
-def card(p, base, eager=False):
+def card(p, base=None, eager=False):
+    base = CUR["base"] if base is None else base
     return f"""
-    <a class="card reveal" href="{base}projects/{p['slug']}/">
+    <a class="card reveal" href="{L("projects/" + p['slug'] + "/")}">
       <div class="card-media">{img(base, p['cover'], p['name'], lazy=not eager)}</div>
       <div class="card-info">
         <div><h3>{escape(p['name'])}</h3><p>{escape(p['category'])}</p></div>
-        <span class="card-link">{ARROW}Projekt ansehen</span>
+        <span class="card-link">{ARROW}{t("view_project")}</span>
       </div>
     </a>"""
 
 
-def all_projects_link(base):
-    return f'<div class="center"><a class="text-link" href="{base}projects/">Alle Projekte ansehen {ARROW}</a></div>'
+def all_projects_link(base=None):
+    return f'<div class="center"><a class="text-link" href="{L("projects/")}">{t("all_projects")} {ARROW}</a></div>'
 
 
-def group_section(g, base, first=False, link=True):
-    muted, main = g["heading"]
-    sid = "work" if first and base == "" else g["id"]
-    heading = f'{muted} {main}' if main == "Projekte" else f'<span class="muted">{muted}</span><br>{main}'
-    cards = "".join(card(BY_SLUG[s], base, first and i < 2) for i, s in enumerate(g["slugs"]))
-    more = all_projects_link(base) if link and base == "" and g is [x for x in GROUPS if x["home"]][-1] else ""
+def group_section(g, base=None, first=False, link=True):
+    muted, main = group_heading(g)
+    home = CUR["path"] == ""
+    sid = "work" if first and home else g["id"]
+    heading = f'{muted} {main}' if g["id"] == "projekte" else f'<span class="muted">{muted}</span><br>{main}'
+    cards = "".join(card(P(s), eager=first and i < 2) for i, s in enumerate(g["slugs"]))
+    more = all_projects_link() if link and home and g is [x for x in GROUPS if x["home"]][-1] else ""
     return f"""
   <section class="section" id="{sid}">
     <h2 class="h2 reveal">{heading}</h2>
@@ -190,34 +284,38 @@ def group_section(g, base, first=False, link=True):
 
 # ---------- Seiten ----------
 def page_home():
-    base = ""
+    base = CUR["base"]
     stack = "".join(
-        f'<a class="stack-card" href="projects/{s}/" aria-label="{escape(BY_SLUG[s]["name"])}">'
-        f'{img("", BY_SLUG[s]["cover"], lazy=False, extra=chr(32) + "fetchpriority=" + chr(34) + ("high" if k == 0 else "auto") + chr(34))}'
-        f'<span class="stack-label">{escape(BY_SLUG[s]["name"])}<small>{escape(BY_SLUG[s]["category"])}</small></span></a>'
+        f'<a class="stack-card" href="{L("projects/" + s + "/")}" aria-label="{escape(P(s)["name"])}">'
+        f'{img(base, P(s)["cover"], lazy=False, extra=chr(32) + "fetchpriority=" + chr(34) + ("high" if k == 0 else "auto") + chr(34))}'
+        f'<span class="stack-label">{escape(P(s)["name"])}<small>{escape(P(s)["category"])}</small></span></a>'
         for k, s in enumerate(HERO_STACK))
-    dots = "".join(f'<button class="stack-dot" type="button" aria-label="{escape(BY_SLUG[s]["name"])} zeigen"></button>'
+    dots = "".join(f'<button class="stack-dot" type="button" aria-label="{escape(t("show").format(P(s)["name"]))}"></button>'
                    for s in HERO_STACK)
-    dots += ('<button class="stack-pause" type="button" aria-label="Automatischen Wechsel pausieren" aria-pressed="false">'
+    dots += (f'<button class="stack-pause" type="button" aria-label="{t("pause")}" data-label-pause="{t("pause")}" '
+             f'data-label-play="{t("play")}" aria-pressed="false">'
              '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">'
              '<path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>')
     tools = "".join(f'<li class="tool" title="{name}"><span aria-hidden="true">{icon}</span><span class="sr-only">{name}</span></li>'
                     for name, icon in (TOOL_ICONS[t] for t in TOOLS))
-    services = "".join(f'<li class="service reveal"><span class="service-icon">{SERVICE_ICONS[i]}</span>{escape(t)}</li>'
-                       for i, t in SERVICES)
-    about = "".join(f"<p>{escape(t)}</p>" for t in ABOUT)
-    groups = "".join(group_section(g, base, first=(k == 0)) for k, g in enumerate(x for x in GROUPS if x["home"]))
-    return head(SITE["title"], SITE["description"], base, "", HERO_STACK and BY_SLUG[HERO_STACK[0]]["cover"]) + nav(base) + f"""
+    labels = [x for _, x in SERVICES] if CUR["lang"] == "de" else tr(CUR["lang"], "services")
+    services = "".join(f'<li class="service reveal"><span class="service-icon">{SERVICE_ICONS[i]}</span>{escape(x)}</li>'
+                       for (i, _), x in zip(SERVICES, labels))
+    about_txt = ABOUT if CUR["lang"] == "de" else tr(CUR["lang"], "about")
+    about = "".join(f"<p>{escape(x)}</p>" for x in about_txt)
+    groups = "".join(group_section(g, first=(k == 0)) for k, g in enumerate(x for x in GROUPS if x["home"]))
+    sk, ab = t("skills_h"), t("about_h")
+    return head(site("title"), site("description"), base, "", P(HERO_STACK[0])["cover"]) + nav() + f"""
 <main id="main">
   <section class="hero">
     <div class="hero-text">
-      <p class="badge"><span class="dot"></span>{SITE['available']}</p>
-      <h1 class="display">{HERO['title']}</h1>
-      <p class="lead">{HERO['text']}</p>
-      <a class="btn" href="mailto:{SITE['email']}"><img src="assets/img/avatar-64.png" alt="" width="28" height="28">{HERO['cta']}</a>
+      <p class="badge"><span class="dot"></span>{site("available")}</p>
+      <h1 class="display">{hero("title")}</h1>
+      <p class="lead">{hero("text")}</p>
+      <a class="btn" href="mailto:{SITE['email']}"><img src="{base}assets/img/avatar-64.png" alt="" width="28" height="28">{hero("cta")}</a>
     </div>
     <div class="stack-wrap">
-      <div class="stack" data-stack aria-roledescription="Karussell" aria-label="Ausgewählte Projekte">{stack}</div>
+      <div class="stack" data-stack role="region" aria-roledescription="{t("carousel")}" aria-label="{t("featured")}">{stack}</div>
       <div class="stack-dots" data-stack-dots>{dots}</div>
     </div>
   </section>
@@ -225,42 +323,42 @@ def page_home():
 {groups}
   <section class="section split" id="services">
     <div>
-      <h2 class="h2 reveal"><span class="muted">Kompetenzen</span><br>Was ich mitbringe.</h2>
-      <p class="small-title">Meine Tools</p>
+      <h2 class="h2 reveal"><span class="muted">{sk[0]}</span><br>{sk[1]}</h2>
+      <p class="small-title">{t("tools")}</p>
       <ul class="tools">{tools}</ul>
     </div>
     <ul class="services">{services}</ul>
   </section>
 
   <section class="section" id="about">
-    <h2 class="h2 reveal"><span class="muted">Über mich</span><br>Design mit Liebe zum Detail.</h2>
+    <h2 class="h2 reveal"><span class="muted">{ab[0]}</span><br>{ab[1]}</h2>
     <div class="about">
       <div class="about-card reveal">
         <div class="portrait">
-          {img("", "portrait.png", "Porträt von Ernesto Carrera")}
+          {img(base, "portrait.png", t("portrait"))}
           {social_links("social social-overlay")}
         </div>
         <p class="about-name">Ernesto Carrera</p>
-        <p class="about-role">Grafikdesigner</p>
+        <p class="about-role">{t("role")}</p>
       </div>
       <div class="about-text">{about}</div>
     </div>
   </section>
-</main>""" + footer(base)
+</main>""" + footer()
 
 
 def page_projects():
-    base = "../"
-    groups = "".join(group_section(g, base, first=(k == 0)) for k, g in enumerate(GROUPS))
-    return head(f"Arbeiten | {SITE['name']}", "Eine Auswahl meiner Projekte aus Außenwerbung, Bewegtbild, Branding und KI.",
-                base, "projects/") + nav(base, "projects") + f"""
+    base = CUR["base"]
+    groups = "".join(group_section(g, first=(k == 0)) for k, g in enumerate(GROUPS))
+    h = t("projects_h")
+    return head(f"{t('work')} | {SITE['name']}", t("projects_lead"), base) + nav(current="projects") + f"""
 <main id="main">
   <section class="page-head">
-    <h1 class="display reveal"><span class="muted">Meine</span><br>Arbeiten</h1>
-    <p class="lead">Eine Auswahl meiner Projekte aus Außenwerbung, Bewegtbild, Branding und KI.</p>
+    <h1 class="display reveal"><span class="muted">{h[0]}</span><br>{h[1]}</h1>
+    <p class="lead">{t("projects_lead")}</p>
   </section>
 {groups}
-</main>""" + footer(base)
+</main>""" + footer()
 
 
 def media_block(m, base):
@@ -290,43 +388,44 @@ def media_block(m, base):
 
 
 def page_project(p):
-    base = "../../"
+    base = CUR["base"]
     group = next(g["slugs"] for g in GROUPS if p["slug"] in g["slugs"])
     order = group if len(group) >= 3 else ALL_PROJECTS
     i = order.index(p["slug"])
-    more = [BY_SLUG[order[(i + k) % len(order)]] for k in (1, 2)]
+    more = [P(order[(i + k) % len(order)]) for k in (1, 2)]
     text = "".join(f"<p>{escape(t)}</p>" for t in p["text"])
     chips = "".join(f"<li>{escape(s)}</li>" for s in p["services"])
     link = (f'<a class="text-link" href="{p["link"][1]}" target="_blank" rel="noopener">{p["link"][0]} {ARROW}</a>'
             if p.get("link") else "")
     blocks = "".join(media_block(m, base) for m in p["media"])
-    more_cards = "".join(card(m, base) for m in more)
+    more_cards = "".join(card(m) for m in more)
     desc = " ".join(p["text"])
     desc = desc if len(desc) <= 160 else desc[:157].rsplit(" ", 1)[0] + "…"
-    return head(f"{p['title']} | {SITE['name']}, Grafikdesigner", desc, base,
-                f"projects/{p['slug']}/", p["cover"]) + nav(base, "projects") + f"""
+    mh = t("more_h")
+    return head(f"{p['title']} | {SITE['name']}, {t('title_suffix')}", desc, base,
+                image=p["cover"]) + nav(current="projects") + f"""
 <main id="main">
   <section class="project-head">
     <h1 class="h1 reveal">{p['heading']}</h1>
-    <dl class="meta"><div><dt>Kunde</dt><dd>{escape(p['client'])}</dd></div>{f"<div><dt>Jahr</dt><dd>{p['year']}</dd></div>" if p.get("year") else ""}</dl>
+    <dl class="meta"><div><dt>{t("client")}</dt><dd>{escape(p['client'])}</dd></div>{f"<div><dt>{t('year')}</dt><dd>{p['year']}</dd></div>" if p.get("year") else ""}</dl>
     <div class="project-text">{text}</div>
-    <p class="small-label">Meine Aufgaben</p>
+    <p class="small-label">{t("my_role")}</p>
     <ul class="chips">{chips}</ul>
     {link}
   </section>
   <section class="section blocks">{blocks}</section>
   <section class="section">
-    <h2 class="h2 reveal"><span class="muted">Weitere</span> Projekte</h2>
+    <h2 class="h2 reveal"><span class="muted">{mh[0]}</span> {mh[1]}</h2>
     <div class="grid">{more_cards}
     </div>
-    {all_projects_link(base)}
+    {all_projects_link()}
   </section>
-</main>""" + footer(base)
+</main>""" + footer()
 
 
 def page_privacy():
-    base = "../"
-    return head(f"Datenschutz | {SITE['name']}", "Datenschutzerklärung", base, "datenschutz/") + nav(base) + f"""
+    base = CUR["base"]
+    return head(f"Datenschutz | {SITE['name']}", "Datenschutzerklärung", base, langs=["de"]) + nav(langs=["de"]) + f"""
 <main id="main">
   <section class="project-head legal">
     <h1 class="h1">Datenschutz&shy;erklärung</h1>
@@ -351,7 +450,7 @@ def page_privacy():
     und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Schreib mir dazu
     einfach an die oben genannte E-Mail-Adresse.</p>
   </section>
-</main>""" + footer(base)
+</main>""" + footer(langs=["de"])
 
 
 def address():
@@ -359,9 +458,9 @@ def address():
 
 
 def page_impressum():
-    base = "../"
+    base = CUR["base"]
     tel = SITE["phone"].replace(" ", "")
-    return head(f"Impressum | {SITE['name']}", "Impressum", base, "impressum/") + nav(base) + f"""
+    return head(f"Impressum | {SITE['name']}", "Impressum", base, langs=["de"]) + nav(langs=["de"]) + f"""
 <main id="main">
   <section class="project-head legal">
     <h1 class="h1">Impressum</h1>
@@ -371,29 +470,39 @@ def page_impressum():
     <p>Telefon: <a href="tel:{tel}">{escape(SITE['phone'])}</a><br>
     E-Mail: <a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
   </section>
-</main>""" + footer(base)
+</main>""" + footer(langs=["de"])
 
 
 def page_404():
-    base = SITE["url"]  # absolute Pfade, weil die 404-Seite unter jeder Adresse ausgeliefert wird
-    return head(f"Seite nicht gefunden | {SITE['name']}", "Diese Seite gibt es nicht.", base, "404.html") + nav(base) + f"""
+    # Absolute Pfade, weil die 404-Seite unter jeder Adresse ausgeliefert wird
+    CUR["base"] = base = SITE["url"]
+    return head(f"Seite nicht gefunden | {SITE['name']}", "Diese Seite gibt es nicht.", base, langs=["de"]) + nav(langs=["de"]) + f"""
 <main id="main">
   <section class="page-head notfound">
     <p class="small-label">Fehler 404</p>
     <h1 class="display"><span class="muted">Diese Seite</span><br>gibt es nicht.</h1>
     <p class="lead">Vielleicht wurde sie verschoben. Hier geht es weiter:</p>
+    <p class="notfound-alt" lang="en">Page not found – <a href="{base}en/">continue in English</a></p>
+    <p class="notfound-alt" lang="es">Página no encontrada – <a href="{base}es/">continuar en español</a></p>
     <div class="notfound-links">
       <a class="btn" href="{base}">Zur Startseite</a>
       <a class="text-link" href="{base}projects/">Alle Projekte ansehen {ARROW}</a>
     </div>
   </section>
-</main>""" + footer(base)
+</main>""" + footer(langs=["de"])
 
 
 def sitemap():
-    paths = ["", "projects/", "impressum/", "datenschutz/"] + [f"projects/{p['slug']}/" for p in PROJECTS]
-    urls = "".join(f"  <url><loc>{SITE['url']}{x}</loc></url>\n" for x in paths)
-    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+    multi = ["", "projects/"] + [f"projects/{p['slug']}/" for p in PROJECTS]
+    urls = ""
+    for x in multi:
+        alts = "".join(f'    <xhtml:link rel="alternate" hreflang="{l}" href="{SITE["url"]}{PREFIX[l]}{x}"/>\n' for l in LANGS)
+        for l in LANGS:
+            urls += f"  <url><loc>{SITE['url']}{PREFIX[l]}{x}</loc>\n{alts}  </url>\n"
+    for x in ("impressum/", "datenschutz/"):
+        urls += f"  <url><loc>{SITE['url']}{x}</loc></url>\n"
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n')
 
 
 def write(path, html):
@@ -404,11 +513,21 @@ def write(path, html):
 
 
 if __name__ == "__main__":
-    write("index.html", page_home())
-    write("projects/index.html", page_projects())
-    for p in PROJECTS:
-        write(f"projects/{p['slug']}/index.html", page_project(p))
+    for lang in LANGS:
+        LOC[lang] = {p["slug"]: localize(p, lang) for p in PROJECTS}
+    for lang in LANGS:
+        pre = PREFIX[lang]
+        set_page(lang, "")
+        write(f"{pre}index.html", page_home())
+        set_page(lang, "projects/")
+        write(f"{pre}projects/index.html", page_projects())
+        for p in PROJECTS:
+            set_page(lang, f"projects/{p['slug']}/")
+            write(f"{pre}projects/{p['slug']}/index.html", page_project(LOC[lang][p["slug"]]))
+    set_page("de", "datenschutz/")
     write("datenschutz/index.html", page_privacy())
+    set_page("de", "impressum/")
     write("impressum/index.html", page_impressum())
+    set_page("de", "404.html")
     write("404.html", page_404())
     write("sitemap.xml", sitemap())

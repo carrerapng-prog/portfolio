@@ -15,7 +15,7 @@
     const setOpen = (open) => {
       nav.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", open);
-      toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+      toggle.setAttribute("aria-label", open ? toggle.dataset.labelClose : toggle.dataset.labelOpen);
     };
     toggle.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
     // Escape schließt das Menü
@@ -104,7 +104,7 @@
     if (pauseBtn) {
       const syncPause = () => {
         pauseBtn.setAttribute("aria-pressed", paused);
-        pauseBtn.setAttribute("aria-label", paused ? "Automatischen Wechsel starten" : "Automatischen Wechsel pausieren");
+        pauseBtn.setAttribute("aria-label", paused ? pauseBtn.dataset.labelPlay : pauseBtn.dataset.labelPause);
       };
       pauseBtn.addEventListener("click", () => { paused = !paused; syncPause(); restart(); });
       syncPause();

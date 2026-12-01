@@ -1,20 +1,230 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ernestocarrera.de/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://ernestocarrera.de/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/hermanos-morales/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/hermanos-morales/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/hermanos-morales/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/hermanos-morales/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/hermanos-morales/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/hermanos-morales/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/hermanos-morales/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/maximus-detailing/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/maximus-detailing/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/maximus-detailing/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/maximus-detailing/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/maximus-detailing/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/maximus-detailing/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/maximus-detailing/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/braunis/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/braunis/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/braunis/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/braunis/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/braunis/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/braunis/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/braunis/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/pb-travel/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/pb-travel/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/pb-travel/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/pb-travel/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/pb-travel/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/pb-travel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/pb-travel/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/ki-experimente/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/ki-experimente/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/ki-experimente/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/ki-experimente/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/ki-experimente/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/ki-experimente/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/ki-experimente/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/repuestos-guaicaipuro/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/repuestos-guaicaipuro/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/repuestos-guaicaipuro/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/repuestos-guaicaipuro/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/repuestos-guaicaipuro/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/repuestos-guaicaipuro/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/repuestos-guaicaipuro/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/suplementos-val/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-val/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/suplementos-val/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-val/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/suplementos-val/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-val/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-val/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/suplementos-fitness-vip/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-fitness-vip/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/suplementos-fitness-vip/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-fitness-vip/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/suplementos-fitness-vip/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/suplementos-fitness-vip/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/suplementos-fitness-vip/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/der-ritter/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/der-ritter/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/der-ritter/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/der-ritter/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/der-ritter/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/der-ritter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/der-ritter/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/issca/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/issca/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/issca/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/issca/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/issca/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/issca/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/issca/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/sora-matcha-co/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/sora-matcha-co/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/sora-matcha-co/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/sora-matcha-co/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/sora-matcha-co/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/sora-matcha-co/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/sora-matcha-co/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/venezuela-recap/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/venezuela-recap/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/venezuela-recap/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/venezuela-recap/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/venezuela-recap/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/venezuela-recap/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/venezuela-recap/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/projects/novita-muebles/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/novita-muebles/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/novita-muebles/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/novita-muebles/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/novita-muebles/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/novita-muebles/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/novita-muebles/"/>
+  </url>
   <url><loc>https://ernestocarrera.de/impressum/</loc></url>
   <url><loc>https://ernestocarrera.de/datenschutz/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/hermanos-morales/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/maximus-detailing/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/braunis/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/pb-travel/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/ki-experimente/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/repuestos-guaicaipuro/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/suplementos-val/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/suplementos-fitness-vip/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/der-ritter/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/issca/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/sora-matcha-co/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/venezuela-recap/</loc></url>
-  <url><loc>https://ernestocarrera.de/projects/novita-muebles/</loc></url>
 </urlset>
