@@ -90,6 +90,21 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/pb-travel/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/pb-travel/"/>
   </url>
+  <url><loc>https://ernestocarrera.de/projects/oktan/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/oktan/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/en/projects/oktan/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/oktan/"/>
+  </url>
+  <url><loc>https://ernestocarrera.de/es/projects/oktan/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/oktan/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://ernestocarrera.de/es/projects/oktan/"/>
+  </url>
   <url><loc>https://ernestocarrera.de/projects/ki-experimente/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://ernestocarrera.de/projects/ki-experimente/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ernestocarrera.de/en/projects/ki-experimente/"/>

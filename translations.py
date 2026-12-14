@@ -153,6 +153,28 @@ TR = {
                 "captions": ["The complete brand presentation: sketches, logo variations, color palette, "
                              "typography and applications."],
             },
+            "oktan": {
+                "category": "AI commercial (spec ad)",
+                "title": "OKTAN Energy Drink — AI commercial",
+                "heading": "OKTAN Energy Drink<br>— AI commercial",
+                "client": "Personal project (spec ad)",
+                "text": [
+                    "A fictional commercial for the energy drink OKTAN – a so-called spec ad, made entirely with AI. "
+                    "The story takes place at a fitness competition in an arena: the start, the stations, packed "
+                    "stands – and the can as the reward at the end, with the four flavors lime, blueberry, cherry "
+                    "and cassis.",
+                    "My process: with Claude Code I built a 3D blockout in Blender – the arena, camera moves and the "
+                    "timing of every scene. That blockout served as the template for the AI: with Higgsfield "
+                    "(Seedance 2.5) I generated the realistic footage from it. I did the editing and sound in "
+                    "Premiere Pro.",
+                ],
+                "services": ["Artificial intelligence", "AI video", "3D blockout (Blender)", "Video editing"],
+                "captions": [
+                    "The finished spot in landscape format: from the start in the arena to the staging of the four flavors.",
+                    "Vertical social media version: the Blender blockout on top, the AI result (Seedance 2.5) below – "
+                    "showing the path from 3D draft to final image.",
+                ],
+            },
             "ki-experimente": {
                 "name": "AI Experiments",
                 "category": "Higgsfield & AI video",
@@ -441,6 +463,28 @@ TR = {
                 "services": ["Diseño de logo", "Identidad de marca", "Presentación"],
                 "captions": ["La presentación completa de la marca: bocetos, variantes del logo, paleta de colores, "
                              "tipografía y aplicaciones."],
+            },
+            "oktan": {
+                "category": "Comercial con IA (spec ad)",
+                "title": "OKTAN Energy Drink — Comercial con IA",
+                "heading": "OKTAN Energy Drink<br>— Comercial con IA",
+                "client": "Proyecto personal (spec ad)",
+                "text": [
+                    "Un comercial ficticio para la bebida energética OKTAN, lo que se conoce como spec ad, hecho "
+                    "completamente con IA. La historia transcurre en una competencia de fitness dentro de una arena: "
+                    "la salida, las estaciones, las gradas llenas y, al final, la lata como recompensa, con los cuatro "
+                    "sabores lima, arándano, cereza y cassis.",
+                    "Así lo hice: con Claude Code construí en Blender un blockout 3D con la arena, los movimientos de "
+                    "cámara y el timing de cada escena. Ese blockout fue la base para la IA: con Higgsfield (Seedance "
+                    "2.5) generé a partir de él las imágenes realistas. La edición y el sonido los hice en Premiere Pro.",
+                ],
+                "services": ["Inteligencia artificial", "Video con IA", "Blockout 3D (Blender)", "Edición de video"],
+                "captions": [
+                    "El spot terminado en formato horizontal: desde la salida en la arena hasta la presentación de los "
+                    "cuatro sabores.",
+                    "Versión vertical para redes sociales: arriba el blockout de Blender, abajo el resultado con IA "
+                    "(Seedance 2.5), para mostrar el camino del boceto 3D a la imagen final.",
+                ],
             },
             "ki-experimente": {
                 "name": "Experimentos con IA",

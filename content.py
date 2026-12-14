@@ -147,6 +147,31 @@ PROJECTS = [
         ],
     },
     {
+        "slug": "oktan",
+        "name": "OKTAN Energy Drink",
+        "category": "KI-Werbespot (Spec Ad)",
+        "title": "OKTAN Energy Drink — KI-Werbespot",
+        "heading": "OKTAN Energy Drink<br>— KI-Werbespot",
+        "cover": "oktan-cover.jpg",
+        "client": "Eigenes Projekt (Spec Ad)",
+        "year": "2026",
+        "text": [
+            "Ein fiktiver Werbespot für den Energy Drink OKTAN – ein sogenannter Spec Ad, komplett mit KI umgesetzt. "
+            "Die Geschichte spielt bei einem Fitness-Wettkampf in einer Arena: Start, Stationen, volle Tribünen – und "
+            "am Ende die Dose als Belohnung, mit den vier Sorten Limette, Blaubeere, Kirsche und Cassis.",
+            "So bin ich vorgegangen: Mit Claude Code habe ich in Blender ein 3D-Blockout gebaut – Arena, Kamerafahrten "
+            "und Timing jeder Szene. Dieses Blockout war die Vorlage für die KI: Mit Higgsfield (Seedance 2.5) habe ich "
+            "daraus die realistischen Bilder generiert. Schnitt und Ton habe ich in Premiere Pro gemacht.",
+        ],
+        "services": ["Künstliche Intelligenz", "KI Video", "3D-Blockout (Blender)", "Videoschnitt"],
+        "media": [
+            ("video", "oktan-spot.mp4", "Der fertige Spot im Querformat: vom Start in der Arena bis zur Inszenierung "
+             "der vier Sorten."),
+            ("video-vertical", "oktan-blender-vs-ki.mp4", "Social-Media-Version im Hochformat: oben das Blockout aus "
+             "Blender, unten das Ergebnis mit KI (Seedance 2.5) – so wird der Weg vom 3D-Entwurf zum fertigen Bild sichtbar."),
+        ],
+    },
+    {
         "slug": "ki-experimente",
         "name": "KI-Experimente",
         "category": "Higgsfield & KI-Video",
@@ -399,7 +424,7 @@ GROUPS = [
     {"id": "social-media", "home": True, "heading": ("Social Media", "Posts mit Wirkung."),
      "slugs": ["repuestos-guaicaipuro", "suplementos-val", "suplementos-fitness-vip"]},
     {"id": "ki", "home": False, "heading": ("KI-Projekte", "Experimente mit KI."),
-     "slugs": ["ki-experimente", "der-ritter", "sora-matcha-co", "venezuela-recap"]},
+     "slugs": ["oktan", "ki-experimente", "der-ritter", "sora-matcha-co", "venezuela-recap"]},
 ]
 
 # Bilder im Kartenstapel oben auf der Startseite
